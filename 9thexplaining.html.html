@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سبورة الرياضيات التفاعلية - النشر والتحليل</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #1e40af;
+      --primary-light: #dbeafe;
+      --accent: #0f766e;
+      --accent-light: #ccfbf1;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --highlight: #fef9c3;
+    }
+
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 { margin: 0 0 6px; font-size: 1.4rem; }
+    header p { margin: 0; opacity: 0.9; font-size: 0.95rem; }
+
+    .author-badge {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      direction: ltr;
+      unicode-bidi: isolate;
+      color: #fff;
+    }
+
+    .problem-box {
+      background: var(--primary-light);
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .math {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: "Cambria Math", "Times New Roman", serif;
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: #0f172a;
+      display: inline-block;
+      margin: 4px 0;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      padding: 14px 20px 0;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 10px 16px;
+      border: 1px solid var(--border);
+      border-bottom: none;
+      border-radius: 10px 10px 0 0;
+      background: #e2e8f0;
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .tab-btn.active {
+      background: var(--card);
+      color: var(--primary);
+      border-top: 3px solid var(--primary);
+    }
+
+    .board-area { padding: 20px; }
+
+    .part-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .step-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: #fff;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .step-card.current {
+      border-color: var(--primary);
+      background: #f8faff;
+      box-shadow: 0 2px 10px rgba(30, 64, 175, 0.1);
+    }
+
+    .step-card.focused {
+      background: var(--highlight);
+      border-color: #eab308;
+    }
+
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .step-badge {
+      background: var(--primary);
+      color: #fff;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+
+    .rule-box {
+      margin-top: 8px;
+      padding: 8px 12px;
+      background: var(--accent-light);
+      color: var(--accent);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      border-right: 4px solid var(--accent);
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    button.ctrl {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-next { background: var(--primary); color: #fff; }
+    .btn-prev { background: #e2e8f0; color: var(--text); }
+    .btn-all  { background: var(--accent); color: #fff; }
+    .btn-reset{ background: #fee2e2; color: #991b1b; }
+
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .progress-text {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    footer {
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      padding: 12px 20px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .author-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-weight: 700;
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>السبورة التفاعلية: النشر والاختزال والتحليل</h1>
+    <p>اضغط على "الخطوة التالية" لمتابعة الحل تدريجياً، أو انقر على أي خطوة لمراجعة قاعدتها</p>
+    <div class="author-badge">By : Koutaiba al atallah</div>
+  </header>
+
+  <div class="problem-box">
+    <div>لتكن العبارة الجبرية التالية:</div>
+    <div class="math">E = (2x - 3)² - (2x - 3)(x + 4)</div>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div class="board-area">
+    <div class="part-title" id="partTitle"></div>
+    <div class="steps-list" id="stepsList"></div>
+
+    <div class="controls">
+      <button class="ctrl btn-prev" id="prevBtn" onclick="prevStep()">الخطوة السابقة</button>
+      <button class="ctrl btn-next" id="nextBtn" onclick="nextStep()">الخطوة التالية</button>
+      <button class="ctrl btn-all" id="allBtn" onclick="showAllSteps()">مراجعة جميع الخطوات</button>
+      <button class="ctrl btn-reset" onclick="resetSteps()">إعادة التمرين</button>
+    </div>
+    <div class="progress-text" id="progressText"></div>
+  </div>
+
+  <footer>
+    <span class="author-ltr">By : Koutaiba al atallah</span>
+  </footer>
+</div>
+
+<script>
+  // =========================================================================
+  // منطقة تعديل التمرين: يمكنك تغيير العنوان والخطوات هنا لأي تمرين مستقبلاً
+  // =========================================================================
+  const lessonData = [
+    {
+      tabName: "1. النشر والاختزال",
+      question: "الطلب الأول: انشر ثم اختزل العبارة E",
+      steps: [
+        {
+          math: "E = (2x - 3)² - (2x - 3)(x + 4)",
+          rule: "نكتب العبارة الأساسية ونلاحظ أنها مؤلفة من حدّين: مربع فرق، وجداء قوسين مسبوق بإشارة ناقص."
+        },
+        {
+          math: "E = [ (2x)² - 2(2x)(3) + (3)² ] - [ 2x(x) + 2x(4) - 3(x) - 3(4) ]",
+          rule: "ننشر الحد الأول وفق المتطابقة (a - b)² = a² - 2ab + b²، وننشر الجداء الثاني داخل قوسين كبيرين لتجنب أخطاء الإشارة."
+        },
+        {
+          math: "E = (4x² - 12x + 9) - (2x² + 8x - 3x - 12)",
+          rule: "نُجري عمليات الضرب والتربيع داخل كل قوس."
+        },
+        {
+          math: "E = (4x² - 12x + 9) - (2x² + 5x - 12)",
+          rule: "نجمع الحدود المتشابهة داخل القوس الثاني: (+8x - 3x = +5x)."
+        },
+        {
+          math: "E = 4x² - 12x + 9 - 2x² - 5x + 12",
+          rule: "نفك الأقواس: القوس الثاني مسبوق بإشارة (-) لذلك نعكس إشارات جميع الحدود بداخله."
+        },
+        {
+          math: "E = 2x² - 17x + 21",
+          rule: "الاختزال النهائي بجمع الحدود المتشابهة: (4x² - 2x² = 2x²) و (-12x - 5x = -17x) و (+9 + 12 = +21)."
+        }
+      ]
+    },
+    {
+      tabName: "2. التحليل إلى جداء عوامل",
+      question: "الطلب الثاني: حلّل العبارة E إلى جداء عوامل من الدرجة الأولى",
+      steps: [
+        {
+          math: "E = (2x - 3)² - (2x - 3)(x + 4)",
+          rule: "نعود دائماً إلى العبارة الأساسية المعطاة في نص التمرين للبحث عن عامل مشترك أو متطابقة."
+        },
+        {
+          math: "E = (2x - 3)(2x - 3) - (2x - 3)(x + 4)",
+          rule: "نكتب التربيع على شكل جداء عاملين لتوضيح العامل المشترك وهو القوس (2x - 3)."
+        },
+        {
+          math: "E = (2x - 3) [ (2x - 3) - (x + 4) ]",
+          rule: "نُخرج العامل المشترك (2x - 3) خارجاً، ونضع ما تبقى من الحدين داخل قوسين كبيرين."
+        },
+        {
+          math: "E = (2x - 3) (2x - 3 - x - 4)",
+          rule: "نزيل الأقواس الداخلية مع الانتباه لعكس إشارات القوس (x + 4) لأنه مسبوق بإشارة (-)."
+        },
+        {
+          math: "E = (2x - 3)(x - 7)",
+          rule: "نبسّط القوس الثاني (2x - x = x) و (-3 - 4 = -7). هكذا حصلنا على جداء عاملين من الدرجة الأولى."
+        }
+      ]
+    },
+    {
+      tabName: "3. التحقق بالتعويض",
+      question: "الطلب الثالث: احسب قيمة E من أجل x = 2 بطريقتين للتأكد من صحة الحل",
+      steps: [
+        {
+          math: "الصيغة المنشورة: E = 2(2)² - 17(2) + 21",
+          rule: "نعوّض x = 2 في ناتج النشر والاختزال."
+        },
+        {
+          math: "E = 2(4) - 34 + 21 = 8 - 34 + 21 = -5",
+          rule: "نحسب القوى أولاً ثم الضرب ثم الجمع والطرح."
+        },
+        {
+          math: "الصيغة المحللة: E = (2(2) - 3)(2 - 7)",
+          rule: "نعوّض x = 2 في ناتج التحليل إلى جداء عوامل."
+        },
+        {
+          math: "E = (4 - 3)(-5) = (1)(-5) = -5",
+          rule: "تطابق الناتجين (-5 = -5) يؤكد أن كلاً من النشر والتحليل صحيحان 100%."
+        }
+      ]
+    }
+  ];
+
+  // =========================================================================
+  // منطق عمل السبورة التفاعلية
+  // =========================================================================
+  let currentPart = 0;
+  let visibleCount = 1;
+  let focusedIndex = null;
+
+  function renderTabs() {
+    const tabsContainer = document.getElementById("tabs");
+    tabsContainer.innerHTML = "";
+    lessonData.forEach((part, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "tab-btn" + (idx === currentPart ? " active" : "");
+      btn.textContent = part.tabName;
+      btn.onclick = () => {
+        currentPart = idx;
+        visibleCount = 1;
+        focusedIndex = null;
+        render();
+      };
+      tabsContainer.appendChild(btn);
+    });
+  }
+
+  function render() {
+    renderTabs();
+    const part = lessonData[currentPart];
+    document.getElementById("partTitle").textContent = part.question;
+
+    const list = document.getElementById("stepsList");
+    list.innerHTML = "";
+
+    for (let i = 0; i < visibleCount; i++) {
+      const step = part.steps[i];
+      const card = document.createElement("div");
+      const isLastShown = i === visibleCount - 1;
+      const isFocused = focusedIndex === i;
+
+      card.className = "step-card" + (isLastShown ? " current" : "") + (isFocused ? " focused" : "");
+      card.onclick = () => {
+        focusedIndex = (focusedIndex === i) ? null : i;
+        render();
+      };
+
+      card.innerHTML = `
+        <div class="step-header">
+          <span class="step-badge">الخطوة ${i + 1}</span>
+          <span>انقر للتركيز على هذه الخطوة</span>
+        </div>
+        <div class="math">${step.math}</div>
+        <div class="rule-box"><strong>القاعدة / التوضيح:</strong> ${step.rule}</div>
+      `;
+      list.appendChild(card);
+    }
+
+    document.getElementById("prevBtn").disabled = visibleCount <= 1;
+    document.getElementById("nextBtn").disabled = visibleCount >= part.steps.length;
+    document.getElementById("allBtn").disabled = visibleCount >= part.steps.length;
+    document.getElementById("progressText").textContent =
+      `المعروض حالياً: ${visibleCount} من أصل ${part.steps.length} خطوات`;
+  }
+
+  function nextStep() {
+    const total = lessonData[currentPart].steps.length;
+    if (visibleCount < total) {
+      visibleCount++;
+      focusedIndex = null;
+      render();
+    }
+  }
+
+  function prevStep() {
+    if (visibleCount > 1) {
+      visibleCount--;
+      focusedIndex = null;
+      render();
+    }
+  }
+
+  function showAllSteps() {
+    visibleCount = lessonData[currentPart].steps.length;
+    focusedIndex = null;
+    render();
+  }
+
+  function resetSteps() {
+    visibleCount = 1;
+    focusedIndex = null;
+    render();
+  }
+
+  render();
+</script>
+</body>
+</html>
