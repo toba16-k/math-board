@@ -6,58 +6,72 @@
   <title>سبورة الرياضيات التفاعلية - استنتاج نسبة التشابه وتطبيقاتها</title>
   <style>
     :root {
-      --bg: #f4f7fb;
+      --bg: #f1f5f9;
       --card: #ffffff;
-      --primary: #1e40af;
-      --primary-light: #dbeafe;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #eff6ff;
       --accent: #0f766e;
-      --accent-light: #ccfbf1;
-      --text: #1e293b;
-      --muted: #64748b;
+      --accent-light: #f0fdfa;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --text: #0f172a;
+      --muted: #475569;
       --border: #cbd5e1;
-      --highlight: #fef9c3;
+      --math-bg: #f8fafc;
     }
 
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
 
     body {
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      padding: 16px;
-      line-height: 1.7;
+      padding: 20px 14px;
+      line-height: 1.75;
     }
 
     .container {
-      max-width: 860px;
+      max-width: 920px;
       margin: 0 auto;
       background: var(--card);
-      border-radius: 16px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
       overflow: hidden;
       border: 1px solid var(--border);
     }
 
     header {
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #fff;
-      padding: 20px;
+      padding: 24px 20px;
       text-align: center;
     }
 
-    header h1 { margin: 0 0 6px; font-size: 1.4rem; }
-    header p { margin: 0; opacity: 0.9; font-size: 0.95rem; }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+      font-weight: 800;
+    }
+
+    header p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.95rem;
+    }
 
     .author-badge {
       display: inline-block;
-      margin-top: 10px;
-      padding: 4px 14px;
+      margin-top: 12px;
+      padding: 4px 16px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.16);
       border: 1px solid rgba(255, 255, 255, 0.35);
       font-size: 0.9rem;
       font-weight: 700;
-      letter-spacing: 0.3px;
       direction: ltr;
       unicode-bidi: isolate;
       color: #fff;
@@ -65,35 +79,51 @@
 
     .problem-box {
       background: var(--primary-light);
-      padding: 16px 20px;
+      padding: 18px 22px;
       border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
       text-align: center;
     }
 
-    .problem-box .intro-rule {
-      font-weight: 600;
-      color: #0f172a;
-      margin-bottom: 6px;
+    .intro-rule {
+      font-weight: 700;
+      color: var(--text);
+      font-size: 1rem;
+      max-width: 780px;
     }
 
-    .math {
+    .formula-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .formula-chip {
+      background: #fff;
+      border: 1px solid #bfdbfe;
+      color: var(--primary-dark);
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .ltr-inline {
       direction: ltr;
       unicode-bidi: isolate;
       font-family: "Cambria Math", "Times New Roman", serif;
-      font-size: 1.2rem;
-      font-weight: bold;
-      color: #0f172a;
+      font-weight: 700;
       display: inline-block;
-      margin: 4px 0;
-      background: #f8fafc;
-      padding: 4px 12px;
-      border-radius: 8px;
-      border: 1px solid #e2e8f0;
     }
 
     .tabs {
       display: flex;
-      gap: 6px;
+      gap: 8px;
       padding: 14px 20px 0;
       background: #f8fafc;
       border-bottom: 1px solid var(--border);
@@ -101,16 +131,16 @@
     }
 
     .tab-btn {
-      padding: 10px 14px;
+      padding: 10px 15px;
       border: 1px solid var(--border);
       border-bottom: none;
-      border-radius: 10px 10px 0 0;
+      border-radius: 12px 12px 0 0;
       background: #e2e8f0;
       color: var(--text);
       cursor: pointer;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.9rem;
-      transition: background 0.2s;
+      transition: all 0.2s ease;
     }
 
     .tab-btn:hover {
@@ -121,78 +151,156 @@
       background: var(--card);
       color: var(--primary);
       border-top: 3px solid var(--primary);
+      position: relative;
+      top: 1px;
     }
 
-    .board-area { padding: 20px; }
+    .board-area {
+      padding: 22px;
+    }
 
     .part-title {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 14px;
-      padding-bottom: 8px;
-      border-bottom: 2px dashed var(--primary-light);
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed #bfdbfe;
+    }
+
+    .diagram-panel {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .diagram-caption {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    .diagram-panel svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
     }
 
     .steps-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin-bottom: 20px;
+      gap: 16px;
+      margin-bottom: 22px;
     }
 
     .step-card {
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
+      border-radius: 14px;
+      padding: 16px 18px;
       background: #fff;
       transition: all 0.2s ease;
       cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-card:hover {
+      border-color: #93c5fd;
     }
 
     .step-card.current {
       border-color: var(--primary);
       background: #f8faff;
-      box-shadow: 0 2px 10px rgba(30, 64, 175, 0.1);
+      box-shadow: 0 4px 14px rgba(29, 78, 216, 0.08);
     }
 
     .step-card.focused {
-      background: var(--highlight);
-      border-color: #eab308;
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.14);
     }
 
     .step-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
+      gap: 10px;
       font-size: 0.85rem;
       color: var(--muted);
+      padding-bottom: 6px;
+      border-bottom: 1px solid #f1f5f9;
     }
 
     .step-badge {
       background: var(--primary);
       color: #fff;
-      padding: 2px 12px;
+      padding: 3px 12px;
       border-radius: 999px;
       font-size: 0.82rem;
-      font-weight: bold;
+      font-weight: 700;
     }
 
     .step-text {
       font-size: 1rem;
-      margin-bottom: 6px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .math-block {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: "Cambria Math", "Times New Roman", serif;
+      font-size: 1.08rem;
+      font-weight: 700;
       color: #0f172a;
+      background: var(--math-bg);
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .math-item {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+    }
+
+    .step-figure {
+      background: #fcfcfd;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .step-figure svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
     }
 
     .rule-box {
-      margin-top: 8px;
-      padding: 8px 12px;
+      padding: 10px 14px;
       background: var(--accent-light);
-      color: var(--accent);
-      border-radius: 8px;
-      font-size: 0.92rem;
+      color: #115e59;
+      border-radius: 10px;
+      font-size: 0.93rem;
       border-right: 4px solid var(--accent);
+      font-weight: 500;
     }
 
     .controls {
@@ -200,7 +308,7 @@
       gap: 10px;
       flex-wrap: wrap;
       justify-content: center;
-      padding-top: 14px;
+      padding-top: 16px;
       border-top: 1px solid var(--border);
     }
 
@@ -208,30 +316,53 @@
       padding: 10px 18px;
       border: none;
       border-radius: 10px;
-      font-size: 0.95rem;
-      font-weight: 600;
+      font-size: 0.94rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: opacity 0.2s;
+      transition: transform 0.15s ease, opacity 0.2s ease;
     }
 
-    .btn-next { background: var(--primary); color: #fff; }
-    .btn-prev { background: #e2e8f0; color: var(--text); }
-    .btn-all  { background: var(--accent); color: #fff; }
-    .btn-reset{ background: #fee2e2; color: #991b1b; }
+    button.ctrl:active:not(:disabled) {
+      transform: scale(0.98);
+    }
 
-    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-next {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-prev {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-all {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-reset {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
 
     .progress-text {
       text-align: center;
       margin-top: 12px;
       font-size: 0.9rem;
       color: var(--muted);
+      font-weight: 600;
     }
 
     footer {
       background: #f8fafc;
       border-top: 1px solid var(--border);
-      padding: 12px 20px;
+      padding: 14px 20px;
       text-align: center;
       font-size: 0.9rem;
       color: var(--text);
@@ -257,14 +388,21 @@
   </header>
 
   <div class="problem-box">
-    <div class="intro-rule">💡 القاعدة الذهبية للتشابه: إذا تناسبت أطوال الأضلاع المتقابلة في مثلثين، قلنا إنّ المثلثين متشابهان، ويكون أحدهما مصغّراً أو مكبّراً عن الآخر أو مطابقاً له.</div>
-    <div class="math">نسبة التشابه (k): إذا كان k &lt; 1 فهو تصغير، وإذا كان k &gt; 1 فهو تكبير، وإذا كان k = 1 فهو تطابق</div>
+    <div class="intro-rule">
+      القاعدة الذهبية للتشابه: إذا تناسبت أطوال الأضلاع المتقابلة في مثلثين، قلنا إنّ المثلثين متشابهان، ويكون أحدهما مصغّراً أو مكبّراً عن الآخر أو مطابقاً له.
+    </div>
+    <div class="formula-strip">
+      <div class="formula-chip">نسبة التشابه <span class="ltr-inline">k &lt; 1</span> : تصغير</div>
+      <div class="formula-chip">نسبة التشابه <span class="ltr-inline">k &gt; 1</span> : تكبير</div>
+      <div class="formula-chip">نسبة التشابه <span class="ltr-inline">k = 1</span> : تطابق</div>
+    </div>
   </div>
 
   <div class="tabs" id="tabs"></div>
 
   <div class="board-area">
     <div class="part-title" id="partTitle"></div>
+    <div class="diagram-panel" id="sectionDiagram"></div>
     <div class="steps-list" id="stepsList"></div>
 
     <div class="controls">
@@ -282,24 +420,181 @@
 </div>
 
 <script>
+  // رسومات SVG مساعدة
+  const diagrams = {
+    part1Overview: `
+      <svg width="560" height="210" viewBox="0 0 560 210" xmlns="http://www.w3.org/2000/svg">
+        <!-- الرسم الأيسر: توازي (M2N2) || (BC) -->
+        <g>
+          <polygon points="130,25 45,170 215,170" fill="#dbeafe" fill-opacity="0.45" stroke="#1d4ed8" stroke-width="2.2"/>
+          <line x1="87.5" y1="97.5" x2="172.5" y2="97.5" stroke="#0f766e" stroke-width="2.4" stroke-dasharray="5,3"/>
+          <polygon points="130,25 87.5,97.5 172.5,97.5" fill="#99f6e4" fill-opacity="0.45" stroke="#0f766e" stroke-width="2"/>
+          <text x="130" y="18" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">A</text>
+          <text x="34" y="175" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">B</text>
+          <text x="226" y="175" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">C</text>
+          <text x="70" y="96" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f766e">M₂</text>
+          <text x="190" y="96" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f766e">N₂</text>
+          <text x="130" y="196" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d4ed8">(M₂N₂) ∥ (BC) : تشابه وتصغير</text>
+        </g>
+
+        <!-- خط فاصل -->
+        <line x1="280" y1="15" x2="280" y2="195" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+        <!-- الرسم الأيمن: AM1 و AN1 -->
+        <g>
+          <polygon points="420,25 335,170 505,170" fill="#f1f5f9" stroke="#475569" stroke-width="2.2"/>
+          <line x1="377.5" y1="97.5" x2="470" y2="109" stroke="#dc2626" stroke-width="2.2"/>
+          <text x="420" y="18" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">A</text>
+          <text x="324" y="175" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">B (AB=4)</text>
+          <text x="516" y="175" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">C (AC=6)</text>
+          <text x="355" y="96" text-anchor="middle" font-size="12" font-weight="bold" fill="#dc2626">M₁ (2)</text>
+          <text x="495" y="108" text-anchor="middle" font-size="12" font-weight="bold" fill="#dc2626">N₁ (3.5)</text>
+          <text x="420" y="196" text-anchor="middle" font-size="12" font-weight="bold" fill="#dc2626">النسب غير متساوية: غير متشابهين</text>
+        </g>
+      </svg>
+    `,
+    part2Overview: `
+      <svg width="560" height="190" viewBox="0 0 560 190" xmlns="http://www.w3.org/2000/svg">
+        <!-- مثلث ABC الكبير -->
+        <polygon points="140,25 50,155 230,155" fill="#dbeafe" fill-opacity="0.6" stroke="#1d4ed8" stroke-width="2.4"/>
+        <text x="140" y="18" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">A</text>
+        <text x="40" y="160" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">B</text>
+        <text x="240" y="160" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">C</text>
+        <text x="82" y="88" font-size="12" font-weight="bold" fill="#1e3a8a">AB = 4</text>
+        <text x="195" y="88" font-size="12" font-weight="bold" fill="#1e3a8a">AC = 6</text>
+        <text x="140" y="174" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">BC = 3 (تكبير بمعامل k = 2)</text>
+
+        <!-- سهم العلاقة -->
+        <text x="280" y="95" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f766e">⇄</text>
+
+        <!-- مثلث HMN المصغر -->
+        <polygon points="420,85 375,155 465,155" fill="#ccfbf1" fill-opacity="0.7" stroke="#0f766e" stroke-width="2.2"/>
+        <text x="420" y="78" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f766e">H</text>
+        <text x="365" y="160" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f766e">M</text>
+        <text x="475" y="160" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f766e">N</text>
+        <text x="382" y="120" font-size="11" font-weight="bold" fill="#0f766e">2</text>
+        <text x="458" y="120" font-size="11" font-weight="bold" fill="#0f766e">3</text>
+        <text x="420" y="174" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f766e">MN = 1.5 (تصغير بمعامل k = 0.5)</text>
+      </svg>
+    `,
+    part3Overview: `
+      <svg width="540" height="175" viewBox="0 0 540 175" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="130,25 45,145 215,145" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.2"/>
+        <text x="130" y="18" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">ABC: (5 , 6.5 , 8)</text>
+        <text x="130" y="164" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d4ed8">الأضلاع مرتبة تصاعدياً</text>
+
+        <polygon points="400,65 355,145 445,145" fill="#fef2f2" stroke="#dc2626" stroke-width="2.2"/>
+        <text x="400" y="56" text-anchor="middle" font-size="12" font-weight="bold" fill="#991b1b">EFG: (1 , 1.2 , 1.6)</text>
+        <text x="400" y="164" text-anchor="middle" font-size="12" font-weight="bold" fill="#dc2626">5/1 ≠ 6.5/1.2 (ليسا متشابهين)</text>
+      </svg>
+    `,
+    part4Overview: `
+      <svg width="560" height="190" viewBox="0 0 560 190" xmlns="http://www.w3.org/2000/svg">
+        <!-- مستطيل ABCD -->
+        <rect x="45" y="45" width="120" height="90" fill="#dbeafe" fill-opacity="0.65" stroke="#1d4ed8" stroke-width="2.2"/>
+        <text x="105" y="38" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">ABCD (4 cm × 3 cm)</text>
+        <text x="105" y="95" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">P = 14 cm | A = 12 cm²</text>
+
+        <!-- مستطيل مصغر A'B'C'D' -->
+        <rect x="200" y="54" width="96" height="72" fill="#ccfbf1" fill-opacity="0.7" stroke="#0f766e" stroke-width="2.2"/>
+        <text x="248" y="46" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f766e">k = 4/5 (3.2 × 2.4)</text>
+        <text x="248" y="94" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f766e">P' = k·P | A' = k²·A</text>
+
+        <!-- مثلث ABC و BEF -->
+        <polygon points="425,35 340,145 510,145" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.2"/>
+        <polygon points="401,67 340,145 459,145" fill="#fef9c3" fill-opacity="0.75" stroke="#ca8a04" stroke-width="2"/>
+        <text x="425" y="26" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">A</text>
+        <text x="330" y="152" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">B</text>
+        <text x="520" y="152" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">C</text>
+        <text x="425" y="172" text-anchor="middle" font-size="12" font-weight="bold" fill="#854d0e">(EF) ∥ (AC) : تصغير BEF</text>
+      </svg>
+    `,
+    part5Overview: `
+      <svg width="560" height="190" viewBox="0 0 560 190" xmlns="http://www.w3.org/2000/svg">
+        <!-- حالة الفراشة -->
+        <line x1="40" y1="35" x2="210" y2="155" stroke="#1d4ed8" stroke-width="2.2"/>
+        <line x1="210" y1="35" x2="40" y2="155" stroke="#1d4ed8" stroke-width="2.2"/>
+        <line x1="40" y1="35" x2="210" y2="35" stroke="#0f766e" stroke-width="2.4"/>
+        <line x1="40" y1="155" x2="210" y2="155" stroke="#0f766e" stroke-width="2.4"/>
+        <text x="125" y="100" text-anchor="middle" font-size="13" font-weight="bold" fill="#dc2626">O</text>
+        <text x="30" y="32" font-size="12" font-weight="bold" fill="#1e3a8a">A</text>
+        <text x="216" y="32" font-size="12" font-weight="bold" fill="#1e3a8a">C</text>
+        <text x="30" y="162" font-size="12" font-weight="bold" fill="#1e3a8a">D</text>
+        <text x="216" y="162" font-size="12" font-weight="bold" fill="#1e3a8a">B</text>
+        <text x="125" y="180" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f766e">حالة الفراشة: (AC) ∥ (BD)</text>
+
+        <!-- قاعدة الحجوم -->
+        <rect x="275" y="35" width="265" height="120" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+        <text x="407" y="65" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f766e">قاعدة الحجوم في التشابه</text>
+        <text x="407" y="95" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">V' = k³ × V</text>
+        <text x="407" y="122" text-anchor="middle" font-size="12" font-weight="bold" fill="#475569">1 m³ = 1,000,000 cm³</text>
+        <text x="407" y="144" text-anchor="middle" font-size="11" font-weight="bold" fill="#1d4ed8">نضرب الحجم في مكعب النسبة k³</text>
+      </svg>
+    `
+  };
+
+  // رسومات صغيرة خاصة ببعض الخطوات
+  const stepFigures = {
+    parallelM2N2: `
+      <svg width="360" height="125" viewBox="0 0 360 125" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="180,10 90,105 270,105" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+        <line x1="135" y1="57.5" x2="225" y2="57.5" stroke="#0f766e" stroke-width="2.2"/>
+        <text x="180" y="9" text-anchor="middle" font-size="11" font-weight="bold">A</text>
+        <text x="80" y="112" text-anchor="middle" font-size="11" font-weight="bold">B</text>
+        <text x="280" y="112" text-anchor="middle" font-size="11" font-weight="bold">C</text>
+        <text x="120" y="56" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f766e">M₂</text>
+        <text x="240" y="56" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f766e">N₂</text>
+      </svg>
+    `,
+    rectScale: `
+      <svg width="380" height="115" viewBox="0 0 380 115" xmlns="http://www.w3.org/2000/svg">
+        <rect x="30" y="20" width="110" height="75" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="85" y="62" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">4 cm × 3 cm</text>
+        <rect x="195" y="26" width="88" height="60" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+        <text x="239" y="60" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f766e">3.2 cm × 2.4 cm</text>
+      </svg>
+    `,
+    triangleScale: `
+      <svg width="360" height="125" viewBox="0 0 360 125" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="180,12 95,108 265,108" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+        <polygon points="154,67 95,108 213,108" fill="#fef08a" fill-opacity="0.7" stroke="#ca8a04" stroke-width="1.8"/>
+        <text x="180" y="10" text-anchor="middle" font-size="11" font-weight="bold">A</text>
+        <text x="85" y="115" text-anchor="middle" font-size="11" font-weight="bold">B</text>
+        <text x="275" y="115" text-anchor="middle" font-size="11" font-weight="bold">C</text>
+        <text x="140" y="66" text-anchor="middle" font-size="10" font-weight="bold" fill="#854d0e">E</text>
+        <text x="226" y="104" text-anchor="middle" font-size="10" font-weight="bold" fill="#854d0e">F</text>
+      </svg>
+    `
+  };
+
   const lessonData = [
     {
       tabName: "1. نشاط: استنتاج التشابه",
       question: "أولاً: استنتاج نسبة التشابه من خلال التوازي وأطوال الأضلاع (النشاط 1)",
+      diagram: diagrams.part1Overview,
+      caption: "مقارنة بين حالة التوازي (M₂N₂) ∥ (BC) وحالة اختبار أطوال الأضلاع في المثلث AM₁N₁",
       steps: [
         {
           text: "دراسة المثلثين ABC و AM₂N₂ حيث (M₂N₂) يوازي (BC) والنقاط A و B و M₂ على استقامة واحدة:",
-          math: "AM₂ / AB = M₂N₂ / CB = N₂A / CA",
+          math: [
+            "AM₂ / AB = M₂N₂ / CB = N₂A / CA"
+          ],
+          figure: stepFigures.parallelM2N2,
           rule: "بما أن المستقيمين (M₂N₂) و (BC) متوازيان، فحسب مبرهنة النسب الثلاث تكون النسب الثلاث متساوية، وبالتالي المثلثان ABC و AM₂N₂ متشابهان، والمثلث AM₂N₂ هو تصغير للمثلث ABC."
         },
         {
           text: "دراسة المثلثين ABC و AM₁N₁ (حيث AB = 4 cm ، AC = 6 cm ، AM₁ = 2 cm ، AN₁ = 3.5 cm):",
-          math: "AM₁ / AB = 2 / 4 = 1 / 2   |   N₁A / CA = 3.5 / 6 = 35 / 60 = 7 / 12",
+          math: [
+            "AM₁ / AB = 2 / 4 = 1 / 2",
+            "N₁A / CA = 3.5 / 6 = 35 / 60 = 7 / 12"
+          ],
           rule: "نحسب نسبة كل ضلعين متقابلين: نلاحظ أن 1/2 ≠ 7/12 (أي AM₁/AB ≠ N₁A/CA)."
         },
         {
           text: "الاستنتاج النهائي للمثلثين ABC و AM₁N₁:",
-          math: "AM₁ / AB ≠ N₁A / CA  ⟹  المثلثان غير متشابهين",
+          math: [
+            "AM₁ / AB ≠ N₁A / CA  ⟹  المثلثان غير متشابهين"
+          ],
           rule: "بما أن النسب غير متساوية، فلا تتوفر شروط التشابه، وبالتالي المثلثان ABC و AM₁N₁ ليسا متشابهين."
         }
       ]
@@ -307,25 +602,42 @@
     {
       tabName: "2. معامل التكبير والتصغير",
       question: "ثانياً: حساب معامل التكبير والتصغير والزوايا المتقابلة (النشاط 2 و 3 و 4)",
+      diagram: diagrams.part2Overview,
+      caption: "توضيح علاقة التكبير والتصغير بين المثلثين ABC و HMN وحفظ قياسات الزوايا",
       steps: [
         {
           text: "تأمل المثلثين ABC (أضلاعه 4, 3, 6 cm) و HMN (أضلاعه 2, 1.5, 3 cm):",
-          math: "HM / AB = 2 / 4 = 1/2   |   NM / CB = 1.5 / 3 = 1/2   |   NH / CA = 3 / 6 = 1/2",
+          math: [
+            "HM / AB = 2 / 4 = 1/2",
+            "NM / CB = 1.5 / 3 = 1/2",
+            "NH / CA = 3 / 6 = 1/2"
+          ],
           rule: "بما أن جميع النسب متساوية وتساوي 1/2، فالمثلثان ABC و HMN متشابهان."
         },
         {
           text: "تحديد معامل التكبير ومعامل التصغير:",
-          math: "معامل التكبير = 2   |   معامل التصغير = 1 / 2 = 0.5",
+          math: [
+            "معامل التكبير = 2",
+            "معامل التصغير = 1 / 2 = 0.5"
+          ],
           rule: "المثلث ABC تكبير للمثلث HMN بمعامل تكبير k = 2، والمثلث HMN تصغير للمثلث ABC بمعامل تصغير k = 1/2."
         },
         {
           text: "العلاقة بين التشابه والزوايا المتقابلة (الطلب 3):",
-          math: "∠A = ∠H   ،   ∠B = ∠M   ،   ∠C = ∠N",
+          math: [
+            "∠A = ∠H",
+            "∠B = ∠M",
+            "∠C = ∠N"
+          ],
           rule: "في المثلثات المتشابهة، تكون قياسات الزوايا المتقابلة متساوية تماماً (التكبير والتصغير يحافظان على قياس الزوايا)."
         },
         {
           text: "أي المثلثين A₃M₃N₃ أم A₄M₄N₄ هو تصغير للمثلث ABC؟ (الطلب 4):",
-          math: "AN₃ / AC = 4.2 / 6 = 0.7  |  AM₃ / AB = 2.8 / 4 = 0.7  |  M₃N₃ / CB = 2.1 / 3 = 0.7",
+          math: [
+            "AN₃ / AC = 4.2 / 6 = 0.7",
+            "AM₃ / AB = 2.8 / 4 = 0.7",
+            "M₃N₃ / CB = 2.1 / 3 = 0.7"
+          ],
           rule: "نسب أضلاع المثلث A₃M₃N₃ إلى أضلاع ABC متساوية وتساوي 7/10 (0.7)، إذن A₃M₃N₃ تصغير للمثلث ABC بنسبة 7/10."
         }
       ]
@@ -333,20 +645,30 @@
     {
       tabName: "3. تحقق من فهمك",
       question: "ثالثاً: هل المثلث EFG تصغير للمثلث ABC؟ علّل إجابتك",
+      diagram: diagrams.part3Overview,
+      caption: "مقارنة أطوال الأضلاع المرتبة تصاعدياً للتحقق من وجود نسبة تشابه ثابتة",
       steps: [
         {
-          text: "المعطيات: مثلث ABC فيه (AB = 5 cm, BC = 6.5 cm, AC = 8 cm) ومثلث EFG فيه (EF = 1 cm, FG = 1.2 cm, EG = 1.6 cm).",
-          math: "ABC: (5 , 6.5 , 8)   |   EFG: (1 , 1.2 , 1.6)",
+          text: "المعطيات: مثلث ABC فيه (AB = 5 cm, BC = 6.5 cm, AC = 8 cm) ومثلث EFG فيه (EF = 1 cm, FG = 1.2 cm, EG = 1.6 cm):",
+          math: [
+            "ABC: (5 , 6.5 , 8)",
+            "EFG: (1 , 1.2 , 1.6)"
+          ],
           rule: "الخطوة الأولى دائماً: نرتب أطوال أضلاع كل مثلث تصاعدياً (من الأصغر إلى الأكبر) لنقابل الأضلاع المتناظرة بشكل صحيح."
         },
         {
           text: "نحسب نسبة الضلع الأصغر إلى الأصغر، ونسبة الضلع الأوسط إلى الأوسط:",
-          math: "AB / EF = 5 / 1 = 5   |   BC / FG = 6.5 / 1.2 = 65 / 12 ≈ 5.41",
+          math: [
+            "AB / EF = 5 / 1 = 5",
+            "BC / FG = 6.5 / 1.2 = 65 / 12 ≈ 5.41"
+          ],
           rule: "نلاحظ أن النسبة الأولى تساوي 5 بينما النسبة الثانية تساوي 65/12."
         },
         {
           text: "النتيجة والتعليل:",
-          math: "BC / FG ≠ AB / EF  ⟹  المثلث EFG ليس تصغيراً للمثلث ABC",
+          math: [
+            "BC / FG ≠ AB / EF  ⟹  المثلث EFG ليس تصغيراً للمثلث ABC"
+          ],
           rule: "بما أن النسب غير متساوية، فالمثلثان غير متشابهين، وبالتالي EFG ليس تصغيراً للمثلث ABC."
         }
       ]
@@ -354,30 +676,48 @@
     {
       tabName: "4. تدرّب: المستطيل والمثلث",
       question: "رابعاً: تطبيقات التشابه على المحيط والمساحة (التمرين 1 و 2)",
+      diagram: diagrams.part4Overview,
+      caption: "أثر نسبة التشابه k على الأطوال والمحيط (× k) وعلى المساحة (× k²)",
       steps: [
         {
           text: "التمرين 1: مستطيل ABCD بعداه AB = 4 cm و AD = 3 cm. نرسم تصغيراً له A'B'C'D' بنسبة k = 4/5:",
-          math: "A'B' = 4 × (4/5) = 3.2 cm   |   A'D' = 3 × (4/5) = 2.4 cm",
+          math: [
+            "A'B' = 4 × (4/5) = 3.2 cm",
+            "A'D' = 3 × (4/5) = 2.4 cm"
+          ],
+          figure: stepFigures.rectScale,
           rule: "لإيجاد الأبعاد الجديدة نضرب كل بُعد أصلي في نسبة التصغير k = 4/5."
         },
         {
           text: "حساب محيط المستطيل المصغّر P' بطريقتين:",
-          math: "الطريقة 1: P' = 2(3.2 + 2.4) = 11.2 cm  |  الطريقة 2: P' = (4/5) × 14 = 11.2 cm",
+          math: [
+            "الطريقة 1: P' = 2(3.2 + 2.4) = 11.2 cm",
+            "الطريقة 2: P' = (4/5) × 14 = 11.2 cm"
+          ],
           rule: "قاعدة هامة: عند التكبير أو التصغير بنسبة k، نضرب المحيط الأصلي في k (أي P' = k × P)."
         },
         {
           text: "حساب مساحة المستطيل المصغّر A' بطريقتين:",
-          math: "الطريقة 1: A' = 3.2 × 2.4 = 7.68 cm²  |  الطريقة 2: A' = (4/5)² × 12 = (16/25) × 12 = 7.68 cm²",
+          math: [
+            "الطريقة 1: A' = 3.2 × 2.4 = 7.68 cm²",
+            "الطريقة 2: A' = (4/5)² × 12 = (16/25) × 12 = 7.68 cm²"
+          ],
           rule: "قاعدة هامة جداً: عند التكبير أو التصغير بنسبة k، نضرب المساحة الأصلية في مربع النسبة k² (أي A' = k² × A)."
         },
         {
           text: "التمرين 2: مثلث ABC قاعدته BC = 4 cm وارتفاعه AH = 1.5 cm، وفيه (EF) || (AC) و BF = 2.8 cm:",
-          math: "مساحة ABC: A = (1/2) × 4 × 1.5 = 3 cm²   |   نسبة التصغير: k = BF / BC = 2.8 / 4 = 0.7",
+          math: [
+            "مساحة ABC: A = (1/2) × 4 × 1.5 = 3 cm²",
+            "نسبة التصغير: k = BF / BC = 2.8 / 4 = 0.7"
+          ],
+          figure: stepFigures.triangleScale,
           rule: "بما أن (EF) || (AC) فالمثلث BEF تصغير للمثلث ABC بنسبة k = 0.7."
         },
         {
           text: "حساب مساحة المثلث المصغّر BEF:",
-          math: "A' = k² × A = (0.7)² × 3 = 0.49 × 3 = 1.47 cm²",
+          math: [
+            "A' = k² × A = (0.7)² × 3 = 0.49 × 3 = 1.47 cm²"
+          ],
           rule: "ضربنا مساحة المثلث الكبير (3 cm²) في مربع نسبة التصغير (0.7² = 0.49)."
         }
       ]
@@ -385,30 +725,44 @@
     {
       tabName: "5. النسب الثلاث والحجوم",
       question: "خامساً: مبرهنة النسب الثلاث وتطبيقات الحجوم (التمرين 3 و 4 و 5)",
+      diagram: diagrams.part5Overview,
+      caption: "مبرهنة النسب الثلاث في حالة الفراشة وعلاقة الحجوم بمكعب معامل التشابه k³",
       steps: [
         {
           text: "التمرين 3: المستقيمان (AB) و (CD) متقاطعان في O، والمستقيمان (AC) و (BD) متوازيان:",
-          math: "OA / OB = OC / OD = AC / BD   ⟹   3 / 4.8 = 4 / OD = AC / 6",
+          math: [
+            "OA / OB = OC / OD = AC / BD",
+            "3 / 4.8 = 4 / OD = AC / 6"
+          ],
           rule: "حسب مبرهنة النسب الثلاث (حالة الفراشة)، نكتب نسب الأضلاع المتقابلة على استقامة واحدة."
         },
         {
           text: "حساب الطول OD وحساب الطول AC من التناسب:",
-          math: "OD = (4 × 4.8) / 3 = 6.4 cm (أو 32/5)   |   AC = (3 × 6) / 4.8 = 3.75 cm (أو 15/4)",
+          math: [
+            "OD = (4 × 4.8) / 3 = 6.4 cm (أو 32/5)",
+            "AC = (3 × 6) / 4.8 = 3.75 cm (أو 15/4)"
+          ],
           rule: "نستخدم الضرب التقاطعي (جداء الطرفين يساوي جداء الوسطين) لإيجاد كل طول مجهول."
         },
         {
           text: "التمرين 4 (تطبيق الحجوم): عبوة مثلجات صغيرة سعتها V = 4 cl، والعبوة الكبيرة تكبير لها بنسبة k = 1.5:",
-          math: "V' = k³ × V = (1.5)³ × 4 = 3.375 × 4 = 13.5 cl",
+          math: [
+            "V' = k³ × V = (1.5)³ × 4 = 3.375 × 4 = 13.5 cl"
+          ],
           rule: "قاعدة هامة جداً: عند التكبير أو التصغير بنسبة k، نضرب الحجم الأصلي في مكعب النسبة k³ (أي V' = k³ × V)."
         },
         {
           text: "التمرين 5 (تصميم نموذج مصغّر): صومعة حبوب حجمها V = 900 m³، صُمّم لها نموذج بمقياس تصغير k = 1/20:",
-          math: "V' = (1/20)³ × 900 = (1 / 8000) × 900 = 0.1125 m³",
+          math: [
+            "V' = (1/20)³ × 900 = (1 / 8000) × 900 = 0.1125 m³"
+          ],
           rule: "نضرب الحجم الحقيقي للصومعة في مكعب مقياس الرسم (1/20)³ = 1/8000."
         },
         {
           text: "تحويل حجم النموذج المصغّر من المتر المكعب (m³) إلى السنتيمتر المكعب (cm³):",
-          math: "0.1125 m³ × 1,000,000 = 112,500 cm³",
+          math: [
+            "0.1125 m³ × 1,000,000 = 112,500 cm³"
+          ],
           rule: "تذكّر للتحويل: كل 1 m³ يساوي 1,000,000 cm³ (مليون سنتيمتر مكعب)."
         }
       ]
@@ -439,10 +793,19 @@
     });
   }
 
+  function renderSectionDiagram(part) {
+    const panel = document.getElementById("sectionDiagram");
+    panel.innerHTML = `
+      ${part.diagram}
+      <div class="diagram-caption">${part.caption}</div>
+    `;
+  }
+
   function render() {
     renderTabs();
     const part = lessonData[currentPart];
     document.getElementById("partTitle").textContent = part.question;
+    renderSectionDiagram(part);
 
     const list = document.getElementById("stepsList");
     list.innerHTML = "";
@@ -459,13 +822,22 @@
         render();
       };
 
+      const mathItemsHtml = step.math
+        .map(expr => `<span class="math-item">${expr}</span>`)
+        .join("");
+
+      const figureHtml = step.figure
+        ? `<div class="step-figure">${step.figure}</div>`
+        : "";
+
       card.innerHTML = `
         <div class="step-header">
           <span class="step-badge">الخطوة ${i + 1}</span>
           <span>انقر للتركيز على هذه البطاقة</span>
         </div>
         <div class="step-text">${step.text}</div>
-        <div class="math">${step.math}</div>
+        <div class="math-block">${mathItemsHtml}</div>
+        ${figureHtml}
         <div class="rule-box"><strong>القاعدة / التوضيح:</strong> ${step.rule}</div>
       `;
       list.appendChild(card);
